@@ -1,4 +1,5 @@
 import re 
+from collections import Counter
 
 # Desenha o grafo de matriz adjacência (vértice vs vértice)
 def desenho_ma(ma, vertices):
@@ -83,3 +84,34 @@ def orientado(array_vertice):
         if valido:
             print(f"\n✅ Arestas atuais: {arestas}")
     return list(arestas)
+
+def repetido(aresta):
+    s = aresta.strip()
+    tokens = re.findall(r'[A-Za-z0-9]+', s)
+    if not tokens:
+        print(f"aresta: {s}")
+        print("tamanho: 0")
+        print("sequência: não")
+        print("repetido: não")
+        return
+    seq = tokens if len(tokens) > 1 else list(tokens[0])
+    tamanho = len(seq)
+    # itens com repetição consecutiva
+    consec = []
+    for i in range(len(seq) - 1):
+        if seq[i] == seq[i + 1] and seq[i] not in consec:
+            consec.append(seq[i])
+    # itens repetidos com contagem
+    counts = Counter(seq)
+    repeated = [(k, v) for k, v in counts.items() if v > 1]
+
+    print(f"aresta: {s}")
+    print(f"tamanho: {tamanho}")
+    if consec:
+        print("sequência: sim -> ", ", ".join(consec))
+    else:
+        print("sequência: não")
+    if repeated:
+        print("repetido: sim -> " + ", ".join(f"{k} [{v}]" for k, v in repeated))
+    else:
+        print("repetido: não")

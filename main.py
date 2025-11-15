@@ -1,5 +1,5 @@
 from input import input_user
-from grafo import orientado, desenho_ma, desenho_mi, completo, simples
+from grafo import orientado, desenho_ma, desenho_mi, completo, simples, repetido
 from matrizes import matriz_adjacencia, matriz_incidencia
 
 def main():
@@ -19,6 +19,10 @@ def main():
         print("\n\t▫️ O grafo é simples ▫️")
     else:
         print("\n\t▪ O grafo não é simples ▪")
-    
+        
+    for a in arestas:
+        string_aresta = ' '.join(arestas)
+        
+    repetido(string_aresta)
 if __name__ == "__main__":
     main()
